@@ -1,6 +1,4 @@
 #![allow(incomplete_features)]
-#![feature(iter_array_chunks)]
-#![feature(const_for)]
 #![feature(deref_patterns)]
 #![feature(closure_track_caller)]
 #![feature(backtrace_frames)]
@@ -514,10 +512,10 @@ impl Intervals {
         if patch_right {
             right.insert(lowest_right_value, IntervalEdge::Start);
         }
-        if let Some(first) = right.iter().next().map(|(k, v)| (*k, *v)) {
-            if first.1 == IntervalEdge::End {
-                right.remove(&first.0);
-            }
+        if let Some(first) = right.iter().next().map(|(k, v)| (*k, *v))
+            && first.1 == IntervalEdge::End
+        {
+            right.remove(&first.0);
         }
         Self { bounds: right }
     }

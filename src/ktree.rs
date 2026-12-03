@@ -63,15 +63,15 @@ impl<const N: usize> SemiCuboid<N> {
 
     pub fn contains_point(&self, p: Point<N>) -> bool {
         (0..N).all(|dim| {
-            if let Some(min) = self.min[dim] {
-                if p.0[dim] < min {
-                    return false;
-                }
+            if let Some(min) = self.min[dim]
+                && p.0[dim] < min
+            {
+                return false;
             }
-            if let Some(max) = self.max[dim] {
-                if p.0[dim] > max {
-                    return false;
-                }
+            if let Some(max) = self.max[dim]
+                && p.0[dim] > max
+            {
+                return false;
             }
             true
         })

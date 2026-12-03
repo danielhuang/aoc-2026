@@ -122,9 +122,9 @@ impl<const N: usize> Point<N> {
     pub fn corner_of(&self) -> [Cell<N>; (2usize).pow(N as u32)] {
         from_fn(|i| {
             let mut cell = self.cell();
-            for n in 0..N {
+            for (n, coordinate) in cell.0.iter_mut().enumerate() {
                 if i & (1 << n) != 0 {
-                    cell.0[n] -= 1;
+                    *coordinate -= 1;
                 }
             }
             cell
@@ -474,9 +474,9 @@ impl<const N: usize> Cell<N> {
     pub fn corners(&self) -> [Point<N>; count_corners(N)] {
         from_fn(|i| {
             let mut point = self.point();
-            for n in 0..N {
+            for (n, coordinate) in point.0.iter_mut().enumerate() {
                 if i & (1 << n) != 0 {
-                    point.0[n] += 1;
+                    *coordinate += 1;
                 }
             }
             point

@@ -157,9 +157,9 @@ pub fn cp(x: impl Display) {
                             let end = (j + 30).min(page.len());
                             println!(
                                 "... {}{}{} ...",
-                                &page[begin..i].replace('\n', ""),
+                                page[begin..i].replace('\n', ""),
                                 x.green().bold(),
-                                &page[j..end].replace('\n', "")
+                                page[j..end].replace('\n', "")
                             );
                         }
                     }

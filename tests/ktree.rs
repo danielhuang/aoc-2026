@@ -1,3 +1,7 @@
+#![allow(incomplete_features)]
+// Checking this crate requires resolving KTree's generic array length from library metadata.
+#![feature(generic_const_exprs)]
+
 use aoc_2026::*;
 
 #[test]
