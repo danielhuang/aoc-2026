@@ -1510,16 +1510,21 @@ pub fn use_cycles<T, K: Eq + Hash>(
     let mut cache = FxHashMap::default();
     for i in 0..count {
         let key = key_fn(&state);
-        if let Some(&v) = cache.get(&key) {
-            let cycle_length = i - v;
-            let iters_left = count - i;
-            let iters_after_cycles = iters_left % cycle_length;
-            for _ in 0..iters_after_cycles {
-                state = next(state);
+        match cache.entry(key) {
+            hash_map::Entry::Occupied(occupied_entry) => {
+                let &prev_i = occupied_entry.get();
+                let cycle_length = i - prev_i;
+                let iters_left = count - i;
+                let iters_after_cycles = iters_left % cycle_length;
+                for _ in 0..iters_after_cycles {
+                    state = next(state);
+                }
+                return state;
             }
-            return state;
+            hash_map::Entry::Vacant(vacant_entry) => {
+                vacant_entry.insert(i);
+            }
         }
-        cache.insert(key, i);
         state = next(state);
     }
     state
