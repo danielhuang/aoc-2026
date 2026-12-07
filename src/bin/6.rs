@@ -9,15 +9,15 @@ fn main() {
     for line in input.lines() {
         let [a, b] = line.split('-').ca();
         let a = a.int();
-        let b = b.ints();
 
-        for b in b {
+        for b in b.ints() {
             conns[a].insert(b);
             conns[b].insert(a);
         }
     }
 
     let corners = conns.find(|x| x.len() == 2).cv();
+    assert!(corners.len() == 4);
 
     let reach = bfs_reach(corners.iter().copied(), |prev| conns[*prev].iter().copied()).cv();
 
@@ -48,13 +48,12 @@ fn main() {
             for down in Vector2::adj() {
                 for right in [down.turn_left(), down.turn_right()] {
                     let mut offset_grid = HashMap::new();
-                    offset_grid.insert(topleft, c2(0, 0));
+                    offset_grid.insert(topleft, v2(0, 0));
 
-                    let traverse = bfs_reach([topleft], |prev| {
+                    let mut traverse = bfs_reach([topleft], |prev| {
                         conns[*prev].iter().copied().sorted_by_key(|x| distances[x])
                     })
-                    .cv();
-                    let mut traverse = traverse.into_iter().map(|x| x.0);
+                    .map(|x| x.0);
 
                     for diag_i in 0..(dimension * 2) {
                         for diag_j in 0..=diag_i {
@@ -63,22 +62,26 @@ fn main() {
                             if y >= dimension || x >= dimension {
                                 continue;
                             }
-                            let pos = c2(0, 0) + down * x.int() + right * y.int();
+                            let pos = down * x.int() + right * y.int();
                             offset_grid.insert(traverse.next().unwrap(), pos);
                         }
                     }
 
-                    let offset = offset_grid[&1] - pos_1;
-                    let offset2 = offset_grid[&2] - pos_2;
+                    assert!(traverse.next().is_none());
+
+                    let offset = pos_1 - offset_grid[&1];
+                    let offset2 = pos_2 - offset_grid[&2];
+
                     if offset != offset2 {
                         continue;
                     }
-                    assert!(offset_grid[&3] - pos_3 == offset);
+
+                    assert!(pos_3 - offset_grid[&3] == offset);
 
                     let to_find = if DEBUG { 7 } else { 2026 };
-                    let found = offset_grid.cii().find(|x| x.0 == to_find).unwrap().1 - offset;
-                    cp(found.inner().ii().join(","));
+                    let found = offset_grid.cii().find(|x| x.0 == to_find).unwrap().1 + offset;
 
+                    cp(found.inner().ii().join(","));
                     return;
                 }
             }
