@@ -1982,7 +1982,7 @@ checksum = "57c0d7b74b563b49d38dae00a0c37d4d6de9b432382b2892f0574ddcae73fd0a"
 [[package]]
 name = "pathfinding"
 version = "4.3.2"
-source = "git+https://github.com/danielhuang/pathfinding?branch=features#46b10d684a570cbd360bbaf08a7eb2e18939a67c"
+source = "git+https://github.com/danielhuang/pathfinding?branch=features#da7006299f380b0dd18f20aa4b8194a943697ac1"
 dependencies = [
  "deprecate-until",
  "fixedbitset 0.4.2",

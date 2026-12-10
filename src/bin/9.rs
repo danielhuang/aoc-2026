@@ -53,7 +53,7 @@ fn main() {
         let old = grid.clone();
 
         for damaged in grid.findv('.') {
-            let adj = Vector2::adj().map(|x| x + damaged);
+            let adj = damaged.adj();
             for (a, b) in adj.cii().tuple_combinations() {
                 let others = adj.cii().filter(|&x| x != a && x != b).cv();
                 assert!(others.len() == 2);
