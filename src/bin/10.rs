@@ -18,7 +18,7 @@ fn main() {
         })
         .collect();
 
-        total_part1 *= robots.cii().map(|robot| dist_from_end[&robot]).sumi();
+        total_part1 *= robots.iter().map(|robot| dist_from_end[robot]).sumi();
 
         let (_, cost) = astar(
             [robots],
@@ -37,11 +37,10 @@ fn main() {
                             })
                             .cv()
                     })
-                    .ii()
                     .map(|x| (x, 1))
             },
-            |x| x.cii().map(|x| dist_from_end[&x]).max().unwrap(),
-            |x| x.cii().all(|x| grid[x] == 'S'),
+            |x| x.iter().map(|x| dist_from_end[x]).max().unwrap(),
+            |x| x.iter().all(|x| grid[*x] == 'S'),
         )
         .unwrap();
 
