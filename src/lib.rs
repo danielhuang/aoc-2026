@@ -877,6 +877,13 @@ impl<const N: usize> Cuboid<N> {
     pub fn max_point(&self) -> Point<N> {
         Point::new(self.max)
     }
+
+    pub fn into_semi(&self) -> SemiCuboid<N> {
+        SemiCuboid {
+            min: self.min.map(Some),
+            max: self.max.map(Some),
+        }
+    }
 }
 
 impl Cuboid<2> {

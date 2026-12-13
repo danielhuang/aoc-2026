@@ -33,6 +33,8 @@ fn main() {
         }
     }
 
+    cp(acc);
+
     for line in input.lines().rev() {
         let ints = line.replace(" - ", "").ints();
         let delta = ints[0];
@@ -58,7 +60,6 @@ fn main() {
             sat_ranges
                 .cii()
                 .filter_map(|(start, end)| {
-                    // dbg!(start, end, bound);
                     if line.contains("<") {
                         if start >= bound {
                             None
@@ -75,18 +76,16 @@ fn main() {
                 })
                 .chain(unsat_ranges.cii().filter_map(|(start, end)| {
                     if line.contains(">") {
-                        let bound = bound + 1;
-                        if start >= bound {
+                        if start > bound {
                             None
                         } else {
-                            Some((start, end.min(bound)))
+                            Some((start, end.min(bound + 1)))
                         }
                     } else {
-                        let bound = bound - 1;
-                        if end <= bound + 1 {
+                        if end <= bound {
                             None
                         } else {
-                            Some((start.max(bound + 1), end))
+                            Some((start.max(bound), end))
                         }
                     }
                 }))
@@ -104,6 +103,5 @@ fn main() {
         };
     }
 
-    cp(acc);
     cp(allowed.covered_size())
 }
