@@ -75,7 +75,7 @@ fn reach(
                     rooms,
                     map[adj],
                     {
-                        let mut new_enter: Vec<Cell<2>> = rest.clone();
+                        let mut new_enter = rest.clone();
                         assert!(root.is_aligned_with(adj));
                         assert!(b.contains(new_enter[0]));
                         new_enter[0] += (root - adj) * size();
